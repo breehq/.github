@@ -1,24 +1,29 @@
 # Bree
 
-An AI teammate your company owns and your team builds together.
+AI agents for serious engineering work, done as a team.
 
-Mention Bree in a Slack thread and ask for a change. It starts a task in a
-running copy of your app's environment, works on a branch, and opens a pull
-request as you. Progress and the result come back to the thread, where anyone
-on the team can follow along or steer. The team shares one Bree, so a skill
-or tool one person adds is there for everyone.
+Starting an agent in the cloud is the easy part. Bree is built for what
+engineering teams care about once agents do real work: environments that are
+fast and reproducible, workspaces that last, and security boundaries strict
+enough for compliance.
 
-Each repository describes its app's environment in a `.bree/` definition.
-Bree builds that environment, caches each layer, and keeps a warm snapshot
-ready, so an agent starts with the database seeded and the dev server
-running.
+Each repository describes its app's environment in a `.bree/` definition:
+build steps, services such as Postgres, and the dev server. Bree builds it
+with content-keyed caching, so a change rebuilds only what it touches, and
+keeps a warm snapshot ready. A task starts in a running copy of the app, with
+the database seeded and the server up.
 
-Agents never hold credentials, git credentials included. Anything an agent
+Agents run in isolated sandboxes that are checkpointed when idle and resume
+where they left off, on any worker. An agent can change its own environment
+and move into the new build with its session and uncommitted work intact.
+
+Agents never hold credentials, git credentials included. Everything an agent
 does outside its sandbox goes through a gateway that acts as the person who
-asked. Policy is enforced in code at those gateways, where a model can't talk
-its way around it, and every action is audited.
+asked, under policy enforced in code. Every action is audited, and each
+organization's data is isolated down to the database.
 
-Every capability is an API and an MCP tool first, so agents can use Bree as
-fully as people can. It works with Claude Code and Codex.
+The team shares one Bree. Anyone can hand it work from the CLI or Slack,
+follow along and steer, and it opens pull requests as the person who asked.
+It works with Claude Code and Codex.
 
 Bree is in early development. Follow along at [bree.bot](https://bree.bot).
