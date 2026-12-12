@@ -7,4 +7,4 @@ from a `.bree/` definition with content-keyed caching. Workspaces survive
 idle time and restarts, and agents never hold credentials: every action goes
 through a gateway, under policy enforced in code, and is audited.
 
-Read more in the [bree](https://github.com/breehq/bree) repository, or at [bree.bot](https://bree.bot).
+Bree is open source, under the Apache License 2.0. Read more in the [bree](https://github.com/breehq/bree) repository, or at [bree.bot](https://bree.bot).
